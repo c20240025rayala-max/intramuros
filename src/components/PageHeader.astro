@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  background: ImageMetadata;
+}
+
+const { title, subtitle, background } = Astro.props;
+---
+
+<section class="page-header" data-page-header>
+  <div class="page-header-overlay" data-page-header-overlay aria-hidden="true"></div>
+  <Image
+    src={background}
+    alt=""
+    width={1920}
+    height={720}
+    widths={[640, 960, 1280, 1920]}
+    sizes="100vw"
+    format="webp"
+    quality={74}
+    fit="cover"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    class="absolute inset-0 h-full w-full object-cover"
+    data-page-header-image
+  />
+  <div class="relative z-10 site-container pb-14 text-ivory md:pb-20">
+    <p class="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-gold" data-page-header-reveal>INTRAMUROS · MANILA</p>
+    <h1 class="max-w-5xl font-serif text-5xl font-semibold leading-[1.05] md:text-7xl" data-page-header-reveal>{title}</h1>
+    <p class="mt-6 max-w-2xl text-base leading-8 text-ivory/85 md:text-lg" data-page-header-reveal>{subtitle}</p>
+  </div>
+</section>

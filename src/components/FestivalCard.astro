@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  festival: {
+    name: string;
+    category: string;
+    schedule: string;
+    location: string;
+    description: string;
+    image: ImageMetadata;
+    alt: string;
+  };
+}
+
+const { festival } = Astro.props;
+---
+
+<article class="festival-card overflow-hidden rounded-card border border-stone/70 bg-ivory dark:border-ivory/10 dark:bg-charcoal">
+  <div class="image-hover aspect-[16/10] overflow-hidden bg-stone">
+    <Image
+      src={festival.image}
+      alt={festival.alt}
+      width={1200}
+      height={750}
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 768px) 50vw, 100vw"
+      format="webp"
+      quality={76}
+      fit="cover"
+      loading="lazy"
+      decoding="async"
+      class="card-image"
+    />
+  </div>
+  <div class="p-6 md:p-8" data-festival-content>
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy dark:text-gold">{festival.category}</p>
+    <h3 class="mt-4 font-serif text-3xl font-semibold leading-tight text-charcoal dark:text-ivory">{festival.name}</h3>
+    <p class="mt-4 text-sm leading-7 text-charcoal/70 dark:text-ivory/70">{festival.description}</p>
+    <dl class="mt-6 grid gap-4 border-t border-stone/80 pt-5 text-sm dark:border-ivory/15">
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-[0.12em] text-charcoal/50 dark:text-ivory/50">Schedule note</dt>
+        <dd class="mt-1 leading-6 text-charcoal/75 dark:text-ivory/75">{festival.schedule}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-[0.12em] text-charcoal/50 dark:text-ivory/50">Location</dt>
+        <dd class="mt-1 text-charcoal/75 dark:text-ivory/75">{festival.location}</dd>
+      </div>
+    </dl>
+  </div>
+</article>

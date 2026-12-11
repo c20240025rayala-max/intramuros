@@ -1,0 +1,35 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-gold/30 bg-burgundy-deep text-ivory" data-footer-reveal>
+  <div class="site-container grid gap-10 py-14 md:grid-cols-[1.4fr_0.8fr_0.8fr] md:py-20">
+    <div data-footer-column>
+      <p class="font-serif text-2xl font-semibold tracking-[0.12em]">INTRAMUROS</p>
+      <p class="mt-2 text-xs font-semibold tracking-[0.18em] text-gold">THE WALLED CITY OF MANILA</p>
+      <p class="mt-6 max-w-md text-sm leading-7 text-ivory/75">
+        A digital cultural heritage guide to the history, architecture, traditions, and visitor experiences preserved within Manila's historic walls.
+      </p>
+    </div>
+    <div data-footer-column>
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold">Explore</p>
+      <ul class="mt-5 space-y-3 text-sm text-ivory/80">
+        <li><a href="/" class="transition-colors duration-200 hover:text-gold">Home</a></li>
+        <li><a href="/landmarks" class="transition-colors duration-200 hover:text-gold">Landmarks</a></li>
+        <li><a href="/festivals" class="transition-colors duration-200 hover:text-gold">Festivals</a></li>
+      </ul>
+    </div>
+    <div data-footer-column>
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold">Visitor</p>
+      <ul class="mt-5 space-y-3 text-sm text-ivory/80">
+        <li><a href="/visit" class="transition-colors duration-200 hover:text-gold">Plan your visit</a></li>
+        <li><a href="/visit#visitor-information" class="transition-colors duration-200 hover:text-gold">Visitor information</a></li>
+        <li><a href="/visit#inquiry" class="transition-colors duration-200 hover:text-gold">Visitor inquiry</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-container flex flex-col gap-3 border-t border-ivory/15 py-6 text-xs text-ivory/60 sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} INTRAMUROS Heritage Guide.</p>
+    <p>Created for cultural and educational exploration.</p>
+  </div>
+</footer>

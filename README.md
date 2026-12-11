@@ -1,43 +1,123 @@
-# Astro Starter Kit: Minimal
+# INTRAMUROS — The Walled City of Manila
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A premium, responsive cultural heritage and tourism guide focused on Intramuros, Manila, Philippines.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Overview
 
-## 🚀 Project Structure
+INTRAMUROS presents the district's Spanish colonial history, architectural landmarks, cultural traditions, and practical visitor information through an editorial-style four-page Astro website.
 
-Inside of your Astro project, you'll see the following folders and files:
+The project is designed for academic practical examination and cultural education. It is not a corporate, portfolio, or commercial website.
+
+## Objectives
+
+- Explain Intramuros as a historic Walled City and its role in Philippine history.
+- Present important landmarks and heritage places through reusable components.
+- Distinguish established religious observances from occasional heritage programs.
+- Provide respectful, practical visitor guidance.
+- Demonstrate responsive frontend development with Astro, Tailwind CSS v4, JavaScript, and GSAP.
+
+## Technologies
+
+- Astro 7 with file-based routing
+- Tailwind CSS v4 with `@theme` design tokens
+- JavaScript
+- GSAP and ScrollTrigger
+- HTML5 and CSS3
+- Node.js 22.23.4 or later
+
+## Main Features
+
+- Four independent routes: `/`, `/landmarks`, `/festivals`, and `/visit`
+- Reusable Astro layout, header, footer, page header, section, card, and form components
+- Structured landmark and festival data rendered with `.map()`
+- Persistent dark mode using the `.dark` class and `localStorage`
+- Cinematic GSAP hero, page-header, scroll, timeline, card, visitor, navigation, and footer interactions
+- Responsive desktop, tablet, and mobile animation behavior with reduced-motion support
+- Standard Astro navigation fade transitions with cleanup for duplicate animation initialization
+- GSAP page introductions, section reveals, card stagger, image hover motion, and scroll progress
+- Responsive navigation and layouts for desktop, laptop, tablet, and mobile
+- Semantic markup, keyboard focus states, descriptive image alt text, and reduced-motion support
+- Accessible visitor inquiry form with browser validation feedback
+- SEO metadata, Open Graph tags, and canonical URLs
+- Local responsive WebP image generation through Astro's image pipeline
+- Self-hosted variable fonts with `font-display: swap`
+- Batched ScrollTrigger reveals and desktop-only image hover listeners
+
+## Project Structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── assets/
+│   └── Local historical image sources
+├── components/
+│   ├── Header.astro
+│   ├── Footer.astro
+│   ├── PageHeader.astro
+│   ├── Section.astro
+│   ├── LandmarkCard.astro
+│   ├── FestivalCard.astro
+│   └── ContactForm.astro
+├── layouts/
+│   └── BaseLayout.astro
+├── data/
+│   ├── landmarks.js
+│   └── festivals.js
+├── pages/
+│   ├── index.astro
+│   ├── landmarks.astro
+│   ├── festivals.astro
+│   └── visit.astro
+├── scripts/
+│   └── animations.js
+└── styles/
+    └── global.css
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Installation
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```sh
+npm install
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+Use Node.js v22.23.4 or later.
 
-## 🧞 Commands
+## Local Development
 
-All commands are run from the root of the project, from a terminal:
+```sh
+npm run dev
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Astro serves the project locally at `http://localhost:4321`.
 
-## 👀 Want to learn more?
+## Production Build
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```sh
+npm run build
+npm run preview
+```
+
+The production output is written to `dist/`.
+
+## Deployment
+
+The project is configured for Vercel through Astro's standard static output.
+
+1. Push the repository to GitHub.
+2. Import the repository in Vercel.
+3. Use the detected Astro build settings.
+4. Deploy and verify `/`, `/landmarks`, `/festivals`, and `/visit`.
+
+## Repository and Deployment Placeholders
+
+- GitHub repository URL: `https://github.com/USERNAME/REPOSITORY`
+- Vercel deployment URL: `https://intramuros.vercel.app`
+
+Replace these placeholders with the actual public repository and deployed URL before final submission.
+
+## Content and Form Notes
+
+- Event schedules are intentionally general and may vary. Visitors should verify schedules with official organizers.
+- Official tourism office address, phone, and opening hours are not fabricated. The visitor page clearly marks these details as unavailable and recommends official verification.
+- The inquiry form performs frontend validation only. It does not send or store inquiries because no backend service is configured.
+- Historical photographs are loaded from Wikimedia Commons and include descriptive alt text.
+- Historical photographs are sourced from Wikimedia Commons, stored locally, and generated as responsive WebP variants by Astro.

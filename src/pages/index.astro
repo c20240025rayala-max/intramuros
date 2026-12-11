@@ -1,16 +1,188 @@
 ---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+import intramuros from '../assets/intramuros.jpg';
+import intramurosPatio from '../assets/intramuros-patio.jpg';
+
+const featuredLandmarks = landmarks.slice(0, 3);
+const timeline = [
+  {
+    year: '1571',
+    title: 'Spanish colonial Manila',
+    text: 'Miguel López de Legazpi established Spanish colonial Manila, beginning a new period in the city’s history.',
+  },
+  {
+    year: 'Colonial period',
+    title: 'The Walled City develops',
+    text: 'Intramuros grew as the political, religious, and administrative center of Spanish colonial rule.',
+  },
+  {
+    year: '1945',
+    title: 'Battle of Manila',
+    text: 'The Battle of Manila caused extensive destruction across the walled city and much of the capital.',
+  },
+  {
+    year: 'Postwar',
+    title: 'Restoration begins',
+    text: 'Restoration and preservation efforts gradually protected surviving architecture and important heritage sites.',
+  },
+  {
+    year: 'Present',
+    title: 'A living heritage destination',
+    text: 'Intramuros continues as a major cultural heritage and tourism destination for learning and discovery.',
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Intramuros Heritage Guide"
+  description="Explore the history, landmarks, cultural traditions, and visitor experiences of Intramuros, the historic Walled City of Manila."
+>
+  <section class="hero-shell" data-hero>
+    <div class="hero-overlay" data-hero-overlay aria-hidden="true"></div>
+    <Image
+      src={intramuros}
+      alt="Historic Spanish colonial architecture and streets in Intramuros"
+      width={1920}
+      height={1080}
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      format="webp"
+      quality={80}
+      fit="cover"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="hero-image"
+      data-hero-image
+    />
+    <div class="relative z-10 site-container flex min-h-[clamp(42rem,100svh,58rem)] items-end pb-16 pt-24 md:items-center md:pb-24">
+      <div class="max-w-4xl text-ivory">
+        <p class="hero-kicker mb-6 text-xs font-bold uppercase tracking-[0.24em] text-gold" data-hero-kicker>MANILA · PHILIPPINES · HISTORIC DISTRICT</p>
+        <h1 class="hero-title font-serif text-5xl font-semibold leading-[1.02] md:text-7xl lg:text-8xl" data-hero-title aria-label="STEP INTO THE HISTORY OF MANILA.">
+          <span class="hero-line" aria-hidden="true"><span class="hero-line-inner">STEP INTO THE</span></span>
+          <span class="hero-line" aria-hidden="true"><span class="hero-line-inner">HISTORY OF MANILA.</span></span>
+        </h1>
+        <p class="hero-copy mt-7 max-w-2xl text-base leading-8 text-ivory/85 md:text-lg" data-hero-copy>
+          Discover the stories, architecture, and cultural heritage preserved within the historic walls of Intramuros.
+        </p>
+        <div class="hero-actions mt-9 flex flex-wrap gap-4" data-hero-actions>
+          <a href="/landmarks" class="inline-flex min-h-12 items-center rounded-full bg-gold px-7 py-3 text-sm font-bold uppercase tracking-[0.14em] text-dark transition hover:bg-ivory">
+            Explore the Heritage
+          </a>
+          <a href="/visit" class="inline-flex min-h-12 items-center rounded-full border border-ivory/55 px-7 py-3 text-sm font-bold uppercase tracking-[0.14em] text-ivory transition hover:border-gold hover:text-gold">
+            Plan Your Visit
+          </a>
+        </div>
+      </div>
+    </div>
+    <a
+      href="#heritage-intro"
+      class="hero-scroll-indicator"
+      data-scroll-indicator
+      aria-label="Scroll to the Intramuros introduction"
+    >
+      <span>Scroll to explore</span>
+      <span class="hero-scroll-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <Section
+    id="heritage-intro"
+    eyebrow="The Walled City"
+    heading="Where Manila's History Lives"
+    subtitle="Intramuros is a historic district whose surviving walls, churches, plazas, and streets preserve the layered story of Manila."
+    className="section-reveal"
+  >
+    <div class="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <div class="relative min-h-[28rem] overflow-hidden rounded-card bg-stone shadow-editorial" data-reveal-image>
+        <Image
+          src={intramurosPatio}
+          alt="Historic patio and colonial architecture inside Intramuros"
+          width={1200}
+          height={900}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          format="webp"
+          quality={76}
+          fit="cover"
+          loading="lazy"
+          decoding="async"
+          class="editorial-image"
+        />
+      </div>
+      <div class="space-y-6 text-base leading-8 text-charcoal/75 dark:text-ivory/75" data-historical-text>
+        <p>
+          Intramuros—Spanish for “within the walls”—is Manila’s historic walled district. Its name describes the defensive walls that enclosed the colonial capital and separated it from the surrounding settlements.
+        </p>
+        <p>
+          During Spanish colonial rule, this compact district served as the political, religious, and administrative center of Manila. Churches, government buildings, military fortifications, and residences shaped a distinctive urban landscape.
+        </p>
+        <p>
+          Today, Intramuros remains central to Philippine history. Its surviving and reconstructed landmarks provide a place to understand colonial legacies, wartime loss, restoration, and the continuing importance of heritage preservation.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="A Century-by-Century Story"
+    heading="A Living Historical Timeline"
+    subtitle="From colonial founding through wartime destruction and modern preservation, Intramuros reflects the changing story of Manila."
+    className="section-reveal bg-parchment dark:bg-charcoal"
+  >
+    <div class="relative pl-7 md:pl-10" data-timeline>
+      <span class="timeline-progress" data-timeline-line aria-hidden="true"></span>
+      {timeline.map((item) => (
+        <article class="timeline-item relative pb-10 last:pb-0" data-timeline-item>
+          <span class="absolute -left-[2.15rem] top-1 h-3 w-3 rounded-full border-2 border-gold bg-parchment dark:bg-charcoal md:-left-[2.65rem]" data-timeline-marker></span>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy dark:text-gold" data-timeline-date>{item.year}</p>
+          <h3 class="mt-3 font-serif text-2xl font-semibold text-charcoal dark:text-ivory">{item.title}</h3>
+          <p class="mt-3 max-w-3xl text-sm leading-7 text-charcoal/70 dark:text-ivory/70" data-timeline-text>{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Heritage Highlights"
+    heading="Three Places to Begin"
+    subtitle="Discover a selection of Intramuros landmarks that reveal the district’s defensive, religious, and cultural history."
+    className="section-reveal"
+  >
+    <div class="grid gap-8 lg:grid-cols-3">
+      {featuredLandmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+    </div>
+    <div class="mt-10 text-center">
+      <a href="/landmarks" class="inline-flex items-center border-b border-burgundy pb-1 text-sm font-bold uppercase tracking-[0.14em] text-burgundy hover:border-gold hover:text-gold dark:border-gold dark:text-gold">
+        View all landmarks →
+      </a>
+    </div>
+  </Section>
+
+  <section class="section-shell bg-burgundy-deep text-ivory">
+    <div class="site-container grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+      <div class="section-reveal">
+        <p class="eyebrow !text-gold">Continue Exploring</p>
+        <h2 class="mt-5 font-serif text-4xl font-semibold leading-tight md:text-6xl">Walk deeper into the story of Manila.</h2>
+      </div>
+      <div class="section-reveal grid gap-4 sm:grid-cols-3">
+        <a href="/landmarks" class="rounded-card border border-ivory/20 p-6 transition hover:border-gold hover:bg-ivory/5">
+          <span class="block text-xs uppercase tracking-[0.18em] text-gold">01</span>
+          <span class="mt-3 block font-serif text-xl">Landmarks</span>
+        </a>
+        <a href="/festivals" class="rounded-card border border-ivory/20 p-6 transition hover:border-gold hover:bg-ivory/5">
+          <span class="block text-xs uppercase tracking-[0.18em] text-gold">02</span>
+          <span class="mt-3 block font-serif text-xl">Festivals</span>
+        </a>
+        <a href="/visit" class="rounded-card border border-ivory/20 p-6 transition hover:border-gold hover:bg-ivory/5">
+          <span class="block text-xs uppercase tracking-[0.18em] text-gold">03</span>
+          <span class="mt-3 block font-serif text-xl">Visitor Guide</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

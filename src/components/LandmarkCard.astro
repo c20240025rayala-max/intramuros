@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  landmark: {
+    slug: string;
+    name: string;
+    category: string;
+    description: string;
+    location: string;
+    image: ImageMetadata;
+    alt: string;
+  };
+}
+
+const { landmark } = Astro.props;
+---
+
+<article id={landmark.slug} class="landmark-card group overflow-hidden rounded-card border border-stone/70 bg-ivory shadow-editorial dark:border-ivory/10 dark:bg-charcoal">
+  <div class="image-hover aspect-[4/3] overflow-hidden bg-stone">
+    <Image
+      src={landmark.image}
+      alt={landmark.alt}
+      width={1200}
+      height={900}
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw"
+      format="webp"
+      quality={76}
+      fit="cover"
+      loading="lazy"
+      decoding="async"
+      class="card-image"
+    />
+  </div>
+  <div class="p-6 md:p-8">
+    <div class="flex items-center justify-between gap-4">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy dark:text-gold">{landmark.category}</p>
+      <span class="h-px flex-1 bg-stone dark:bg-ivory/20"></span>
+    </div>
+    <h3 class="mt-5 font-serif text-3xl font-semibold text-charcoal dark:text-ivory" data-card-title>{landmark.name}</h3>
+    <p class="mt-4 text-sm leading-7 text-charcoal/70 dark:text-ivory/70">{landmark.description}</p>
+    <div class="mt-6 flex items-end justify-between gap-4 border-t border-stone/80 pt-5 dark:border-ivory/15">
+      <p class="text-xs leading-5 text-charcoal/60 dark:text-ivory/60">
+        <span class="block font-bold uppercase tracking-[0.12em]">Location</span>
+        {landmark.location}
+      </p>
+      <a href="/visit" class="text-xs font-bold uppercase tracking-[0.12em] text-burgundy hover:text-gold dark:text-gold" data-card-arrow>
+        Plan a visit →
+      </a>
+    </div>
+  </div>
+</article>

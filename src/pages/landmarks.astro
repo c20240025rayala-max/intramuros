@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+import sanAgustin from '../assets/san-agustin.jpg';
+---
+
+<BaseLayout
+  title="Heritage and Landmarks"
+  description="Explore the churches, fortifications, museums, and historic architecture that preserve the story of Intramuros."
+>
+  <PageHeader
+    title="Architectural Treasures of Intramuros"
+    subtitle="Discover the historic churches, fortifications, museums, and landmarks that preserve the story of Manila."
+    background={sanAgustin}
+  />
+
+  <Section
+    eyebrow="Built History"
+    heading="Walls, Fortifications, and Colonial Architecture"
+    subtitle="Intramuros grew around defensive walls and fortifications that shaped its compact urban plan. Churches, civic spaces, residences, and bastions together tell the story of colonial administration, faith, military defense, and daily life."
+    className="section-reveal"
+  >
+    <div class="grid gap-8 rounded-card bg-parchment p-7 md:grid-cols-3 md:p-10 dark:bg-charcoal">
+      <p class="text-sm leading-7 text-charcoal/70 dark:text-ivory/70">
+        The defensive walls gave the district its name and enclosed a carefully planned colonial city.
+      </p>
+      <p class="text-sm leading-7 text-charcoal/70 dark:text-ivory/70">
+        Religious architecture reflects centuries of devotion and the influence of Spanish colonial design.
+      </p>
+      <p class="text-sm leading-7 text-charcoal/70 dark:text-ivory/70">
+        Surviving and reconstructed places help visitors understand loss, restoration, and heritage stewardship.
+      </p>
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Landmark Catalog"
+    heading="Explore Six Heritage Places"
+    subtitle="Each landmark offers a different view of Intramuros—from military defense and sacred architecture to domestic history."
+    className="section-reveal bg-parchment dark:bg-charcoal"
+  >
+    <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+      {landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+    </div>
+  </Section>
+</BaseLayout>

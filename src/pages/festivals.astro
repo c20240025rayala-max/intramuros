@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/festivals.js';
+import manilaCathedral from '../assets/manila-cathedral.jpg';
+
+const etiquette = [
+  'Respect religious sites and observe proper behavior inside churches.',
+  'Follow posted rules and avoid disturbing worship or ceremonies.',
+  'Respect historical structures and never climb or touch restricted features.',
+  'Avoid littering and dispose of waste properly.',
+  'Follow photography restrictions and ask before photographing people.',
+  'Support heritage preservation by staying on designated routes.',
+  'Respect local communities and keep noise considerate.',
+];
+---
+
+<BaseLayout
+  title="Festivals and Cultural Calendar"
+  description="Learn about religious observances, heritage activities, and cultural traditions connected with Intramuros."
+>
+  <PageHeader
+    title="Traditions Within the Walls"
+    subtitle="Experience the celebrations, faith, traditions, and cultural expressions that continue to shape Intramuros."
+    background={manilaCathedral}
+  />
+
+  <Section
+    eyebrow="Cultural Calendar"
+    heading="Faith, Heritage, and Community"
+    subtitle="Established religious observances are distinct from occasional heritage programs. Event schedules may vary and should be verified with official organizers."
+    className="section-reveal"
+  >
+    <div class="mb-10 border-l-2 border-gold bg-parchment px-6 py-5 text-sm leading-7 text-charcoal/75 dark:bg-charcoal dark:text-ivory/75">
+      The information below is a general guide—not an official annual event calendar. Dates, access, and programs can change.
+    </div>
+    <div class="grid gap-8 md:grid-cols-2">
+      {festivals.map((festival) => <FestivalCard festival={festival} />)}
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Visitor Etiquette"
+    heading="Travel with Respect"
+    subtitle="Thoughtful behavior helps protect sacred places, heritage structures, and the communities that share Intramuros."
+    className="section-reveal bg-burgundy-deep text-ivory"
+  >
+    <div class="grid gap-px overflow-hidden rounded-card bg-ivory/15 md:grid-cols-2 lg:grid-cols-3">
+      {etiquette.map((tip, index) => (
+        <article class="bg-burgundy-deep p-6 md:p-8">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold">{String(index + 1).padStart(2, '0')}</p>
+          <p class="mt-4 text-sm leading-7 text-ivory/80">{tip}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading?: string;
+  subtitle?: string;
+  className?: string;
+  align?: 'left' | 'center';
+}
+
+const {
+  id,
+  eyebrow,
+  heading,
+  subtitle,
+  className = '',
+  align = 'left',
+} = Astro.props;
+---
+
+<section id={id} class:list={['section-shell', className]} data-section-reveal>
+  <div class="site-container">
+    {(eyebrow || heading || subtitle) && (
+      <div class:list={['mb-12 max-w-3xl', align === 'center' && 'mx-auto text-center']}>
+        {eyebrow && <p class="eyebrow" data-reveal-eyebrow>{eyebrow}</p>}
+        {heading && <h2 class="mt-5 font-serif text-4xl font-semibold leading-tight text-charcoal md:text-5xl dark:text-ivory" data-reveal-heading>{heading}</h2>}
+        {subtitle && <p class="mt-5 text-base leading-8 text-charcoal/70 md:text-lg dark:text-ivory/70" data-reveal-subtitle>{subtitle}</p>}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

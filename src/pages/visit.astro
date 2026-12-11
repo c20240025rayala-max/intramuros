@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
+import intramuros from '../assets/intramuros.jpg';
+
+const transportOptions = [
+  {
+    title: 'LRT-1 connections',
+    text: 'Use LRT-1 to reach nearby Manila stations, then continue by walking, jeepney, taxi, or ride-hailing service depending on your route.',
+  },
+  {
+    title: 'Jeepneys and public transport',
+    text: 'Public jeepneys and buses connect nearby Manila districts. Routes and availability can change, so confirm your current route before traveling.',
+  },
+  {
+    title: 'Taxi and ride-hailing',
+    text: 'Taxis and ride-hailing services offer direct access to designated Intramuros drop-off points. Allow extra time during busy periods.',
+  },
+  {
+    title: 'Walking from nearby Manila',
+    text: 'Walking can be practical from nearby Manila destinations. Use safe crossings and plan routes around heat, rain, and pedestrian conditions.',
+  },
+];
+
+const bestTimes = [
+  {
+    title: 'Dry season',
+    text: 'Generally brighter and drier, but exposed walking routes can still be hot. Bring sun protection and drinking water.',
+  },
+  {
+    title: 'Rainy season',
+    text: 'Expect sudden rain and wet surfaces. Carry a compact umbrella or raincoat and allow flexibility in your plans.',
+  },
+  {
+    title: 'Morning sightseeing',
+    text: 'Morning is often a comfortable time for walking, photography, and visiting open heritage spaces.',
+  },
+  {
+    title: 'Afternoon exploration',
+    text: 'Afternoon light can create atmospheric photographs, but plan for heat and confirm venue closing times.',
+  },
+];
+
+const visitorReminders = [
+  'Wear comfortable walking shoes for cobblestones, uneven surfaces, and long sightseeing routes.',
+  'Carry drinking water and sun protection, especially during warm or humid weather.',
+  'Respect cultural and religious locations, including quiet behavior and posted access rules.',
+  'Check opening conditions and access arrangements directly with each venue before visiting.',
+];
+---
+
+<BaseLayout
+  title="Visitor Guide"
+  description="Plan a respectful and comfortable journey through Intramuros with transportation, weather, visitor, and inquiry guidance."
+>
+  <PageHeader
+    title="Plan Your Journey Through History"
+    subtitle="Everything you need to know before exploring the historic Walled City of Manila."
+    background={intramuros}
+  />
+
+  <Section
+    eyebrow="Getting Here"
+    heading="How to Get to Intramuros"
+    subtitle="Several transportation options can connect you with the Walled City. Exact schedules and fares are not shown because they can change."
+    className="section-reveal"
+  >
+    <div class="grid gap-6 md:grid-cols-2">
+      {transportOptions.map((option, index) => (
+        <article class="rounded-card border border-stone/70 p-6 dark:border-ivory/15 md:p-8" data-transport-card>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy dark:text-gold">{String(index + 1).padStart(2, '0')}</p>
+          <h3 class="mt-4 font-serif text-2xl font-semibold text-charcoal dark:text-ivory">{option.title}</h3>
+          <p class="mt-4 text-sm leading-7 text-charcoal/70 dark:text-ivory/70">{option.text}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section
+    eyebrow="Weather and Timing"
+    heading="Best Time to Visit"
+    subtitle="Choose a time that suits your pace, weather tolerance, and interest in outdoor heritage exploration."
+    className="section-reveal bg-parchment dark:bg-charcoal"
+  >
+    <div class="grid gap-8 md:grid-cols-2">
+      {bestTimes.map((item) => (
+        <article class="border-l border-gold pl-6" data-travel-tip>
+          <h3 class="font-serif text-2xl font-semibold text-charcoal dark:text-ivory">{item.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-charcoal/70 dark:text-ivory/70">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section
+    id="visitor-information"
+    eyebrow="Visitor Information"
+    heading="Prepare for a Comfortable Walk"
+    subtitle="Intramuros is best explored at a relaxed pace, with time for walking, rest, and respectful visits to cultural sites."
+    className="section-reveal"
+  >
+    <div class="grid gap-10 lg:grid-cols-[1fr_1fr]">
+      <div class="space-y-5">
+        {visitorReminders.map((reminder) => (
+          <div class="flex gap-4 border-b border-stone/70 pb-5 dark:border-ivory/15" data-travel-tip>
+            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold"></span>
+            <p class="text-sm leading-7 text-charcoal/75 dark:text-ivory/75">{reminder}</p>
+          </div>
+        ))}
+      </div>
+      <aside class="rounded-card bg-burgundy-deep p-7 text-ivory md:p-10" data-travel-tip>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold">Official Tourism Office Details</p>
+        <h3 class="mt-4 font-serif text-3xl font-semibold">Verify Before You Travel</h3>
+        <p class="mt-5 text-sm leading-7 text-ivory/75">
+          A verified official tourism office address, contact number, and opening hours were not available in the supplied project information. These details remain a clearly marked placeholder rather than fabricated information.
+        </p>
+        <p class="mt-5 text-sm leading-7 text-ivory/75">
+          Confirm current visitor services, office hours, and contact details through official Intramuros Administration channels before your trip.
+        </p>
+      </aside>
+    </div>
+  </Section>
+
+  <Section
+    id="inquiry"
+    eyebrow="Visitor Inquiry"
+    heading="Ask About Your Journey"
+    subtitle="Use the accessible form to check your inquiry details before contacting an official visitor service."
+    className="section-reveal bg-parchment dark:bg-charcoal"
+  >
+    <div class="mx-auto max-w-4xl rounded-card border border-stone/70 bg-ivory p-6 shadow-editorial dark:border-ivory/10 dark:bg-dark md:p-10" data-contact-form>
+      <ContactForm />
+    </div>
+  </Section>
+</BaseLayout>

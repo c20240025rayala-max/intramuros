@@ -1,0 +1,123 @@
+---
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/landmarks', label: 'Landmarks' },
+  { href: '/festivals', label: 'Festivals' },
+  { href: '/visit', label: 'Visit' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-charcoal/10 bg-ivory dark:border-ivory/10 dark:bg-dark" data-header>
+  <div class="site-container flex min-h-20 items-center justify-between gap-6">
+    <a href="/" class="group flex items-center gap-3" aria-label="INTRAMUROS home">
+      <span class="grid h-10 w-10 place-items-center rounded-full border border-gold text-burgundy dark:text-gold">
+        <svg viewBox="0 0 32 32" aria-hidden="true" class="h-6 w-6 fill-current">
+          <path d="M5 25h22v3H5zm2-3h18V11l-9-5-9 5zm4-9h10v6H11zm3-5h4l3 2H11z" />
+        </svg>
+      </span>
+      <span class="leading-tight">
+        <span class="block font-serif text-xl font-semibold tracking-[0.12em] text-burgundy dark:text-ivory">INTRAMUROS</span>
+        <span class="block text-[0.52rem] font-semibold tracking-[0.22em] text-charcoal/70 dark:text-ivory/70">THE WALLED CITY OF MANILA</span>
+      </span>
+    </a>
+
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        data-theme-toggle
+        class="grid h-10 w-10 place-items-center rounded-full border border-charcoal/15 text-charcoal transition hover:border-gold hover:text-burgundy dark:border-ivory/20 dark:text-ivory"
+        aria-label="Switch to dark mode"
+      >
+        <svg data-theme-icon-light viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-none stroke-current">
+          <path d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.36-6.36-1.42 1.42M7.06 16.94l-1.42 1.42m12.72 0-1.42-1.42M7.06 7.06 5.64 5.64" stroke-width="1.8" />
+          <circle cx="12" cy="12" r="4" stroke-width="1.8" />
+        </svg>
+        <svg data-theme-icon-dark viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-none stroke-current" style="display:none">
+          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" stroke-width="1.8" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        data-menu-toggle
+        class="grid h-10 w-10 place-items-center rounded-full border border-charcoal/15 text-charcoal md:hidden dark:border-ivory/20 dark:text-ivory"
+        aria-label="Open navigation"
+        aria-controls="primary-navigation"
+        aria-expanded="false"
+      >
+        <svg data-menu-icon-open viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-none stroke-current">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-width="1.8" />
+        </svg>
+        <svg data-menu-icon-close viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-none stroke-current" style="display:none">
+          <path d="M6 6l12 12M18 6 6 18" stroke-width="1.8" />
+        </svg>
+      </button>
+    </div>
+
+    <nav
+      id="primary-navigation"
+      aria-label="Primary navigation"
+      class="absolute left-0 right-0 top-full hidden border-b border-charcoal/10 bg-ivory px-4 py-6 shadow-editorial md:static md:flex md:border-0 md:bg-transparent md:p-0 md:shadow-none dark:border-ivory/10 dark:bg-dark md:dark:bg-transparent"
+      data-mobile-navigation
+    >
+      <ul class="flex flex-col gap-5 md:flex-row md:items-center md:gap-8">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="nav-link block"
+              data-nav-link
+              aria-current={currentPath === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const lightIcon = document.querySelector('[data-theme-icon-light]');
+  const darkIcon = document.querySelector('[data-theme-icon-dark]');
+  const menuToggle = document.querySelector('[data-menu-toggle]');
+  const openMenuIcon = document.querySelector('[data-menu-icon-open]');
+  const closeMenuIcon = document.querySelector('[data-menu-icon-close]');
+  const navigation = document.querySelector('#primary-navigation');
+
+  const syncThemeButton = () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    themeToggle?.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+
+  themeToggle?.addEventListener('click', () => {
+    const useDark = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', useDark);
+    document.documentElement.style.colorScheme = useDark ? 'dark' : 'light';
+    localStorage.setItem('intramuros-theme', useDark ? 'dark' : 'light');
+    if (lightIcon instanceof SVGElement) lightIcon.style.display = useDark ? 'none' : '';
+    if (darkIcon instanceof SVGElement) darkIcon.style.display = useDark ? '' : 'none';
+    syncThemeButton();
+    document.dispatchEvent(new CustomEvent('intramuros:theme-change', { detail: { useDark } }));
+  });
+
+  menuToggle?.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!open));
+    menuToggle.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+    const expanded = !open;
+    if (openMenuIcon instanceof SVGElement) openMenuIcon.style.display = expanded ? 'none' : '';
+    if (closeMenuIcon instanceof SVGElement) closeMenuIcon.style.display = expanded ? '' : 'none';
+    document.dispatchEvent(new CustomEvent('intramuros:menu-toggle', {
+      detail: { open: !open, navigation },
+    }));
+  });
+
+  syncThemeButton();
+  const useDark = document.documentElement.classList.contains('dark');
+  if (lightIcon instanceof SVGElement) lightIcon.style.display = useDark ? 'none' : '';
+  if (darkIcon instanceof SVGElement) darkIcon.style.display = useDark ? '' : 'none';
+</script>
