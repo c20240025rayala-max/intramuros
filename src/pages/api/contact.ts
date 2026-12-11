@@ -188,7 +188,17 @@ export const ALL: APIRoute = async ({ request }) => {
   const fromEmail = import.meta.env.FROM_EMAIL;
 
   if (!apiKey || !contactEmail || !fromEmail) {
-    console.error('Contact email environment configuration is incomplete.');
+    const missingVariables = [
+      ['RESEND_API_KEY', apiKey],
+      ['CONTACT_EMAIL', contactEmail],
+      ['FROM_EMAIL', fromEmail],
+    ]
+      .filter(([, value]) => !value)
+      .map(([name]) => name);
+
+    console.error('Contact email environment configuration is incomplete.', {
+      missingVariables,
+    });
     return jsonResponse({ error: 'The inquiry service is temporarily unavailable.' }, 500);
   }
 
