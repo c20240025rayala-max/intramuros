@@ -9,12 +9,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
-    "preview": "astro preview",
+    "preview": "astro dev",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/vercel": "^12.0.1",
     "astro": "^7.5.0",
-    "gsap": "^3.15.1"
+    "gsap": "^3.15.1",
+    "resend": "^6.43.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

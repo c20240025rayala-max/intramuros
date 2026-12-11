@@ -1,44 +1,50 @@
-<form id="visitor-inquiry" novalidate class="grid gap-6 md:grid-cols-2">
+<form id="visitor-inquiry" action="/api/contact" method="post" novalidate class="grid gap-6 md:grid-cols-2">
   <div class="form-field">
     <label for="full-name">Full Name</label>
-    <input id="full-name" name="fullName" type="text" autocomplete="name" required class="form-control" data-form-control />
+    <input id="full-name" name="fullName" type="text" autocomplete="name" required maxlength="100" minlength="2" class="form-control" data-form-control />
   </div>
 
   <div class="form-field">
     <label for="email-address">Email Address</label>
-    <input id="email-address" name="email" type="email" autocomplete="email" required class="form-control" data-form-control />
+    <input id="email-address" name="email" type="email" autocomplete="email" required maxlength="254" class="form-control" data-form-control />
   </div>
 
   <div class="form-field">
     <label for="inquiry-category">Inquiry Category</label>
     <select id="inquiry-category" name="category" required class="form-control" data-form-control>
       <option value="">Select a category</option>
-      <option value="heritage">Heritage and landmarks</option>
-      <option value="visitor">Visitor planning</option>
-      <option value="events">Events and activities</option>
-      <option value="accessibility">Accessibility</option>
+      <option value="general">General Inquiry</option>
+      <option value="tourism">Tourism Information</option>
+      <option value="historical">Historical Information</option>
+      <option value="guided">Guided Tour Inquiry</option>
+      <option value="feedback">Feedback or Suggestions</option>
       <option value="other">Other</option>
     </select>
   </div>
 
   <div class="form-field">
     <label for="subject">Subject</label>
-    <input id="subject" name="subject" type="text" required class="form-control" data-form-control />
+    <input id="subject" name="subject" type="text" required maxlength="150" minlength="3" class="form-control" data-form-control />
   </div>
 
   <div class="form-field md:col-span-2">
     <label for="message">Message</label>
-    <textarea id="message" name="message" rows="6" required class="form-control" data-form-control></textarea>
+    <textarea id="message" name="message" rows="6" required minlength="20" maxlength="2000" class="form-control" data-form-control></textarea>
+  </div>
+
+  <div class="hidden" aria-hidden="true">
+    <label for="website">Website</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
   <div class="md:col-span-2">
     <button type="submit" data-form-button class="inline-flex min-h-12 items-center justify-center rounded-full bg-burgundy px-8 py-3 text-sm font-bold uppercase tracking-[0.14em] text-ivory transition hover:bg-burgundy-deep dark:bg-gold dark:text-dark">
-      Validate inquiry
+      <span data-submit-label>Send Inquiry</span>
     </button>
     <p class="mt-4 text-xs leading-6 text-charcoal/60 dark:text-ivory/60">
-      This demonstration validates your entries in the browser. It does not send or store inquiries because no backend service is configured.
+      Your information is used only to respond to this inquiry.
     </p>
-    <p data-form-status role="status" aria-live="polite" class="form-message mt-3"></p>
+    <p data-form-status role="status" aria-live="polite" aria-atomic="true" class="form-message mt-3"></p>
   </div>
 </form>
 
@@ -46,28 +52,54 @@
   const form = document.querySelector<HTMLFormElement>('#visitor-inquiry');
   const status = document.querySelector<HTMLParagraphElement>('[data-form-status]');
   const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const submitLabel = form?.querySelector<HTMLElement>('[data-submit-label]');
 
-  form?.addEventListener('submit', (event) => {
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (form.dataset.submitting === 'true') return;
 
-    form.dataset.submitting = 'true';
-    if (submitButton) submitButton.disabled = true;
     status?.classList.remove('is-error', 'is-success');
 
     if (!form.checkValidity()) {
       status?.classList.add('is-error');
       if (status) status.textContent = 'Please complete the required fields and enter a valid email address.';
       form.reportValidity();
-      delete form.dataset.submitting;
-      if (submitButton) submitButton.disabled = false;
       return;
     }
 
-    status?.classList.add('is-success');
-    if (status) status.textContent = 'Your inquiry passed frontend validation. No inquiry was sent or stored.';
-    form.reset();
-    delete form.dataset.submitting;
-    if (submitButton) submitButton.disabled = false;
+    form.dataset.submitting = 'true';
+    if (submitButton) submitButton.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending Inquiry...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.message) {
+        throw new Error(result?.error ?? 'The inquiry could not be sent. Please try again.');
+      }
+
+      status?.classList.add('is-success');
+      if (status) status.textContent = result.message;
+      form.reset();
+    } catch (error) {
+      status?.classList.add('is-error');
+      if (status) {
+        status.textContent =
+          error instanceof Error
+            ? error.message
+            : 'The inquiry could not be sent. Please try again.';
+      }
+    } finally {
+      delete form.dataset.submitting;
+      if (submitButton) submitButton.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Send Inquiry';
+    }
   });
 </script>

@@ -96,16 +96,30 @@ npm run build
 npm run preview
 ```
 
-The production output is written to `dist/`.
+The production output is written to `dist/`. Because the project uses the Vercel
+server adapter, `npm run preview` starts Astro's server-capable development
+preview locally. Use `vercel dev` for a Vercel-runtime preview.
 
 ## Deployment
 
-The project is configured for Vercel through Astro's standard static output.
+The project uses the Astro Vercel adapter for server-side contact form delivery. The four content pages are prerendered as static HTML, while `/api/contact` runs on Vercel.
 
 1. Push the repository to GitHub.
 2. Import the repository in Vercel.
 3. Use the detected Astro build settings.
 4. Deploy and verify `/`, `/landmarks`, `/festivals`, and `/visit`.
+
+## Resend Email Setup
+
+1. Create a Resend account and generate an API key.
+2. Verify the sender domain or sender address in Resend.
+3. Copy `.env.example` to `.env` for local development and replace the placeholder values:
+   - `RESEND_API_KEY`: your Resend API key
+   - `CONTACT_EMAIL`: the recipient address. While using `onboarding@resend.dev`, this must be the email address associated with your Resend account.
+   - `FROM_EMAIL`: a verified sender address. For Resend's account-level test sender, use `onboarding@resend.dev`; this sender can only deliver to the email address associated with your Resend account.
+4. In Vercel, add the same three variables under Project Settings → Environment Variables.
+5. Redeploy the project after adding the variables.
+6. Verify `/visit` submissions with a real recipient address. The form does not show success unless Resend accepts the email request.
 
 ## Repository and Deployment Placeholders
 
